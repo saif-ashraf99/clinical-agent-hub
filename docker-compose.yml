@@ -1,0 +1,67 @@
+version: "3.8"
+
+services:
+  retrieval_service:
+    build:
+      context: ./services/retrieval_service
+    ports:
+      - "8001:8001"
+    environment:
+      # The retrieval service listens on this port; overridden by the compose mapping above.
+      - SERVICE_PORT=8001
+    # Mount the sample data for dynamic updates during development.
+    volumes:
+      - ../clinical_ai/data:/app/clinical_ai/data:ro
+
+  llm_service:
+    build:
+      context: ./services/llm_service
+    ports:
+      - "8002:8002"
+    environment:
+      - SERVICE_PORT=8002
+    volumes:
+      - ../clinical_ai/common:/app/clinical_ai/common:ro
+      - ../clinical_ai/data:/app/clinical_ai/data:ro
+
+  vision_service:
+    build:
+      context: ./services/vision_service
+    ports:
+      - "8003:8003"
+    environment:
+      - SERVICE_PORT=8003
+    volumes:
+      - ../clinical_ai/data:/app/clinical_ai/data:ro
+
+  redaction_service:
+    build:
+      context: ./services/redaction_service
+    ports:
+      - "8004:8004"
+    environment:
+      - SERVICE_PORT=8004
+    volumes:
+      - ../clinical_ai/data:/app/clinical_ai/data:ro
+
+  orchestrator_service:
+    build:
+      context: ./services/orchestrator_service
+    ports:
+      - "8000:8000"
+    depends_on:
+      - retrieval_service
+      - llm_service
+      - vision_service
+      - redaction_service
+    environment:
+      - RETRIEVAL_URL=http://retrieval_service:8001
+      - LLM_URL=http://llm_service:8002
+      - VISION_URL=http://vision_service:8003
+      - REDACTION_URL=http://redaction_service:8004
+      - SAMPLE_DATA_PATH=/app/clinical_ai/data/sample_patients.json
+    volumes:
+      # Mount shared data and logs into orchestrator so that it can
+      # dynamically access updated patient records, images and audit logs.
+      - ../clinical_ai/data:/app/clinical_ai/data:ro
+      - ../clinical_ai/logs:/app/clinical_ai/logs

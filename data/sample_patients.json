@@ -1,0 +1,26 @@
+[
+  {
+    "patient_id": "patient_001",
+    "demographics": {"age": 65, "sex": "male"},
+    "chief_complaint": "Chest pain and shortness of breath",
+    "history": "History of hypertension and smoking",
+    "vital_signs": {"heart_rate": 95, "blood_pressure": "150/90", "temperature": 36.7, "resp_rate": 20},
+    "lab_results": {"troponin": 0.05, "cholesterol": 200},
+    "diagnoses": ["suspected acute coronary syndrome"],
+    "treatments": ["administered aspirin 325 mg orally"],
+    "notes": "Patient experienced chest tightness while climbing stairs; denies nausea or vomiting. Family history of coronary artery disease.",
+    "imaging_files": ["chest_xray.png"]
+  },
+  {
+    "patient_id": "patient_002",
+    "demographics": {"age": 45, "sex": "female"},
+    "chief_complaint": "Fever, cough and shortness of breath",
+    "history": "Type 2 diabetes mellitus diagnosed 5 years ago",
+    "vital_signs": {"heart_rate": 105, "blood_pressure": "120/80", "temperature": 38.5, "resp_rate": 22},
+    "lab_results": {"white_blood_cells": 12.0, "crp": 15.0},
+    "diagnoses": ["suspected community‑acquired pneumonia"],
+    "treatments": ["initiated empiric antibiotics (amoxicillin/clavulanate)"],
+    "notes": "Patient reports productive cough with yellow sputum for three days. No known drug allergies. Oxygen saturation at 94%.",
+    "imaging_files": ["lung_ct.png"]
+  }
+]

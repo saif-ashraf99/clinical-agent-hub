@@ -1,0 +1,3 @@
+# This file allows Git to commit the logs directory.
+# Runtime audit logs produced by the orchestrator service will be
+# written into this directory.

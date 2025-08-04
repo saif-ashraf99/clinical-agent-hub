@@ -1,0 +1,6 @@
+{
+  "name": "clinical_rag_default",
+  "description": "Template for clinical RAG prompts with citations and safety notices.",
+  "template": "You are an AI assistant helping with clinical decision support.\n\nPatient information:\n{{patient_info}}\n\nRetrieved evidence:\n{{context}}\n\nQuestion: {{question}}\n\nInstructions:\n- Use the retrieved evidence to answer the question.\n- Provide concise differential diagnoses and recommended next steps.\n- If the evidence is insufficient, indicate what additional information is required.\n- Cite sources by their numeric identifiers in square brackets (e.g. [1], [2]).\n- Remind the user that you are not a substitute for professional medical advice and that a clinician must verify all recommendations.\n",
+  "clarifying_question": "The current information is insufficient to provide a confident recommendation. Please ask a clarifying question to gather more details about the patient’s condition."
+}

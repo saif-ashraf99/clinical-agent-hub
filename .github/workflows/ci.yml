@@ -1,0 +1,55 @@
+name: CI
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v3
+
+      - name: Set up Python 3.10
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.10'
+
+      - name: Install service dependencies and test requirements
+        run: |
+          python -m pip install --upgrade pip
+          # Install dependencies for each service.  In a production
+          # pipeline you might isolate dependencies per service, but for
+          # simplicity we install all requirements into a single
+          # environment here.
+          pip install -r clinical_ai/services/retrieval_service/requirements.txt
+          pip install -r clinical_ai/services/llm_service/requirements.txt
+          pip install -r clinical_ai/services/vision_service/requirements.txt
+          pip install -r clinical_ai/services/redaction_service/requirements.txt
+          pip install -r clinical_ai/services/orchestrator_service/requirements.txt
+          pip install pytest
+
+      - name: Run unit and integration tests
+        run: |
+          # Execute the PyTest suite.  The `-s` flag allows print
+          # statements to appear in the logs; `-q` reduces verbosity of
+          # test names for cleaner output.
+          pytest clinical_ai/tests -s -q
+
+      - name: Build Docker images
+        run: |
+          # Build Docker images for each microservice to ensure that the
+          # Dockerfiles remain valid.  This step does not push images to
+          # a registry; it simply verifies that the build succeeds.  To
+          # accelerate the build process in CI, you could enable
+          # caching or skip building large images by setting an
+          # environment variable.
+          docker build -t retrieval_service clinical_ai/services/retrieval_service
+          docker build -t llm_service clinical_ai/services/llm_service
+          docker build -t vision_service clinical_ai/services/vision_service
+          docker build -t redaction_service clinical_ai/services/redaction_service
+          docker build -t orchestrator_service clinical_ai/services/orchestrator_service

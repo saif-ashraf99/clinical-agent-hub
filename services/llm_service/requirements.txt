@@ -1,0 +1,9 @@
+fastapi>=0.110
+uvicorn[standard]>=0.23
+transformers>=4.40
+torch>=2.1
+pydantic>=1.10
+sentence-transformers>=2.5
+peft>=0.8
+numpy>=1.23
+prometheus-client>=0.18
